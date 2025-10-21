@@ -53,14 +53,6 @@ def process_list_block(docstring,
 
 def deindent_code(list_of_lines):
     leading_spaces = None
-    for line in list_of_lines:
-        if not line or line[0] == "\n":
-            continue
-        spaces = utils.count_leading_spaces(line)
-        if leading_spaces is None:
-            leading_spaces = spaces
-        if spaces < leading_spaces:
-            leading_spaces = spaces
     if leading_spaces:
         return [line[leading_spaces:] for line in list_of_lines]
     else:
