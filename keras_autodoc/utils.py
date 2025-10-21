@@ -36,14 +36,8 @@ def code_snippet(snippet):
 
 
 def make_source_link(cls, project_url):
-    if isinstance(project_url, dict):
-        base_module = cls.__module__.split('.')[0]
-        project_url = project_url[base_module]
-    path = cls.__module__.replace(".", "/")
-    line = inspect.getsourcelines(cls)[-1]
-    return (f'<span style="float:right;">'
-            f'[[source]]({project_url}/{path}.py#L{line})'
-            f'</span>')
+    """TODO: Implement this function"""
+    pass
 
 
 def format_classes_list(classes, page_name):

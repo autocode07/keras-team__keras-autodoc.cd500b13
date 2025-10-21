@@ -107,9 +107,9 @@ def get_sections(docstring):
         shift += section_idx.end()
         next_section_idx = re.search(section_regex, docstring[shift:])
         if next_section_idx is None:
-            section_end = -1
-        else:
             section_end = shift + next_section_idx.start()
+        else:
+            section_end = -1
         marker = "$" + anchor.replace(" ", "_") + "$"
         docstring, content = process_list_block(
             docstring, shift, section_end, leading_spaces, marker
