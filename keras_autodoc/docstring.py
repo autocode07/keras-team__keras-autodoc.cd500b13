@@ -122,23 +122,20 @@ def get_sections(docstring):
 
 
 def process_docstring(docstring):
-    # First, extract code blocks and process them.
+    """TODO: Implement this function"""
+    # Extract code blocks and get docstring with code block markers
     code_blocks, docstring = get_code_blocks(docstring)
-
+    
+    # Extract sections and get docstring with section markers
     sections, docstring = get_sections(docstring)
-
-    # Format docstring section titles.
-    docstring = re.sub(r"\n(\s+)# (.*)\n", r"\n\1__\2__\n\n", docstring)
-
-    # Strip all remaining leading spaces.
-    lines = docstring.split("\n")
-    docstring = "\n".join([line.lstrip(" ") for line in lines])
-
-    # Reinject list blocks.
+    
+    # Re-inject code blocks back into docstring
+    for i, code_block in enumerate(code_blocks):
+        marker = "$CODE_BLOCK_%d" % i
+        docstring = docstring.replace(marker, code_block)
+    
+    # Re-inject sections back into docstring
     for marker, content in sections.items():
         docstring = docstring.replace(marker, content)
-
-    # Reinject code blocks.
-    for i, code_block in enumerate(code_blocks):
-        docstring = docstring.replace("$CODE_BLOCK_%d" % i, code_block)
+    
     return docstring
