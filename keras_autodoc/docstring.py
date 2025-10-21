@@ -110,7 +110,7 @@ def get_sections(docstring):
             section_end = -1
         else:
             section_end = shift + next_section_idx.start()
-        marker = "$" + anchor.replace(" ", "_") + "$"
+        marker = anchor.replace(" ", "_") + "$" + "$"
         docstring, content = process_list_block(
             docstring, shift, section_end, leading_spaces, marker
         )
