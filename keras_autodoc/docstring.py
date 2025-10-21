@@ -15,8 +15,7 @@ def process_list_block(docstring,
     # Place marker for later reinjection.
     docstring_slice = docstring[starting_point:section_end].replace(block, marker)
     docstring = (docstring[:starting_point]
-                 + docstring_slice
-                 + docstring[section_end:])
+                 + docstring_slice + docstring[section_end:])
     lines = block.split("\n")
     # Remove the computed number of leading white spaces from each line.
     lines = [re.sub("^" + " " * leading_spaces, "", line) for line in lines]
