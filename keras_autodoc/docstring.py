@@ -52,19 +52,31 @@ def process_list_block(docstring,
 
 
 def deindent_code(list_of_lines):
-    leading_spaces = None
-    for line in list_of_lines:
-        if not line or line[0] == "\n":
-            continue
-        spaces = utils.count_leading_spaces(line)
-        if leading_spaces is None:
-            leading_spaces = spaces
-        if spaces < leading_spaces:
-            leading_spaces = spaces
-    if leading_spaces:
-        return [line[leading_spaces:] for line in list_of_lines]
-    else:
+    """TODO: Implement this function"""
+    if not list_of_lines:
         return list_of_lines
+    
+    # Find the minimum indentation level among non-empty lines
+    min_indent = float('inf')
+    for line in list_of_lines:
+        if line.strip():  # Only consider non-empty lines
+            # Count leading spaces
+            leading_spaces = len(line) - len(line.lstrip(' '))
+            min_indent = min(min_indent, leading_spaces)
+    
+    # If no non-empty lines found, return as is
+    if min_indent == float('inf'):
+        return list_of_lines
+    
+    # Remove the minimum indentation from all lines
+    result = []
+    for line in list_of_lines:
+        if line.strip():  # Non-empty line
+            result.append(line[min_indent:])
+        else:  # Empty line
+            result.append(line)
+    
+    return result
 
 
 def get_code_blocks(docstring):
