@@ -15,11 +15,10 @@ def process_list_block(docstring,
     # Place marker for later reinjection.
     docstring_slice = docstring[starting_point:section_end].replace(block, marker)
     docstring = (docstring[:starting_point]
-                 + docstring_slice
                  + docstring[section_end:])
     lines = block.split("\n")
     # Remove the computed number of leading white spaces from each line.
-    lines = [re.sub("^" + " " * leading_spaces, "", line) for line in lines]
+    lines = [re.sub("^" + leading_spaces, "", line) for line in lines]
     # Usually lines have at least 4 additional leading spaces.
     # These have to be removed, but first the list roots have to be detected.
     top_level_regex = r"^    ([^\s\\\(]+):(.*)"
